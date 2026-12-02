@@ -1,53 +1,17 @@
 
-# produtos/rotas.py — estoque
-
 from fastapi import APIRouter
 from pydantic import BaseModel
-
 from api.deps import UsuarioAtual
 from produtos import servico
-
 router = APIRouter(prefix="/produtos", tags=["Produtos e estoque"])
-
-
-# O formato do que chega na entrada e na saída
 class QuantidadeEntrada(BaseModel):
     quantidade: int
-
-
-# Listar o estoque
 @router.get("", summary="Listar o estoque")
 def listar(quem: UsuarioAtual):
     return servico.listar(quem)
-
-
-# Dar entrada no estoque
-@router.post("/{codigo}/entrada", summary="Dar entrada no estoque")
+@router.post("/{codigo}/entrada", summary="Entrada de produtos")
 def entrada(codigo: str, dados: QuantidadeEntrada, quem: UsuarioAtual):
     return servico.entrada(quem, codigo, dados.quantidade)
-
-
-# Dar saída no estoque
-@router.post("/{codigo}/saida", summary="Dar saída no estoque")
+@router.post("/{codigo}/saida", summary="Saída de produtos")
 def saida(codigo: str, dados: QuantidadeEntrada, quem: UsuarioAtual):
     return servico.saida(quem, codigo, dados.quantidade)
-
-# produtos/rotas.py — estoque
-
-from fastapi import APIRouter
-from pydantic import BaseModel
-
-from api.deps import UsuarioAtual
-from produtos import servico
-
-router = APIRouter(prefix="/produtos", tags=["Produtos e estoque"])
-
-
-# O formato do que chega na entrada e na saída
-class QuantidadeEntrada(BaseModel):
-    quantidade: int
-
-
-@router.get("", summary="Listar o estoque")
-def listar(quem: UsuarioAtual):
-    return servico.listar(quem)
