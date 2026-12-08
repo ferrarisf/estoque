@@ -1,4 +1,4 @@
-# testes/teste_controle_acesso.py — confere o login e a troca de papéis
+
 from usuarios.controle_acesso import ControleAcesso
 from usuarios.usuario import Usuario
 acesso = ControleAcesso()

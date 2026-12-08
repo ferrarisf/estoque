@@ -1,5 +1,5 @@
 
-banco/config.py — o arquivo inteiro
+
 
 import certifi
 
